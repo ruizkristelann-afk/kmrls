@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A Little Confession 🌸</title>
+  <style>
+    :root{
+      --bg:#0f0520;
+      --card:#fff7fb;
+      --accent:#ff6b9a;
+      --accent2:#ffd3e0;
+      --text:#2b1b2b;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;background: radial-gradient(circle at 10% 10%, #1b0028 0%, var(--bg) 40%), linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.15));color:var(--card)}
+    .stage{height:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      backdrop-filter: blur(6px) saturate(1.1);
+      border-radius:20px; padding:28px; width:min(780px,96%); box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      position:relative; overflow:hidden; border:1px solid rgba(255,255,255,0.04);
+    }
+
+    header{display:flex;gap:18px;align-items:center}
+    .bloom{width:86px;height:86px;flex:0 0 86px;}
+
+    h1{margin:0;font-size:26px;line-height:1.05;color:var(--accent2);text-shadow:0 2px 12px rgba(0,0,0,0.6)}
+    p.lead{margin:6px 0 0 0;color:rgba(255,255,255,0.75)}
+
+    .confession{margin-top:18px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.0));padding:18px;border-radius:12px;min-height:140px;display:flex;align-items:center;justify-content:center}
+
+    .typewriter{font-size:18px;color:var(--card);max-width:640px;text-align:center}
+
+    .controls{display:flex;gap:12px;margin-top:18px;justify-content:center}
+    button{background:linear-gradient(90deg,var(--accent), #ffb0c7);border:0;padding:10px 16px;border-radius:999px;font-weight:600;color:white;cursor:pointer;box-shadow:0 6px 18px rgba(255,107,154,0.12);transition:transform .18s ease}
+    button:active{transform:translateY(2px)}
+
+    /* floating flowers/hearts */
+    .petals, .hearts{pointer-events:none}
+    .flower{position:absolute;left:-10%;top:10%;width:180px;opacity:.08;transform:rotate(-8deg);filter:blur(0.2px)}
+    .flower2{right:-6%;bottom:6%;width:260px;opacity:.06;transform:rotate(12deg)}
+
+    .floating{position:absolute;inset:0;overflow:hidden}
+    .floating span{position:absolute;display:block;opacity:0.85;}
+
+    /* float anim variations */
+    @keyframes floatUp{0%{transform:translateY(40vh) scale(.8) rotate(0);}100%{transform:translateY(-40vh) scale(1.05) rotate(380deg);opacity:0}}
+
+    .f1{left:12%;bottom:-10%;animation:floatUp 12s linear infinite;animation-delay:0s}
+    .f2{left:35%;bottom:-6%;animation:floatUp 14s linear infinite;animation-delay:2s}
+    .f3{left:62%;bottom:-12%;animation:floatUp 11s linear infinite;animation-delay:1.3s}
+    .f4{left:82%;bottom:-14%;animation:floatUp 16s linear infinite;animation-delay:4s}
+
+    /* small hearts */
+    .heart{width:28px;height:28px}
+    .flower-svg{width:48px;height:48px}
+
+    /* reveal styles */
+    .overlay-reveal{position:absolute;inset:0;background:linear-gradient(180deg, rgba(15,5,32,0.8), rgba(15,5,32,0.75));display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:30px}
+    .note{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));border-radius:12px;padding:18px;max-width:640px;text-align:center}
+    .from{margin-top:6px;font-weight:700;color:var(--accent2)}
+
+    /* type cursor */
+    .cursor{display:inline-block;width:10px; background:linear-gradient(180deg,var(--accent),#ffb0c7); margin-left:6px;border-radius:2px;animation:blink 1s infinite}
+    @keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
+
+    @media (max-width:520px){h1{font-size:20px}.bloom{display:none}.card{padding:18px}}
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="card" role="main">
+      <header>
+        <svg class="bloom" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0" stop-color="#ffb0c7"/>
+              <stop offset="1" stop-color="#ff6b9a"/>
+            </linearGradient>
+          </defs>
+          <g transform="translate(60,60)">
+            <g opacity="0.94">
+              <path d="M0 -28 C12 -28, 22 -18, 22 -6 C22 6, 12 16, 0 28 C-12 16, -22 6, -22 -6 C-22 -18, -12 -28, 0 -28Z" fill="url(#g1)"/>
+              <circle cx="0" cy="-4" r="6" fill="#fff6f8" opacity="0.95"/>
+            </g>
+          </g>
+        </svg>
+        <div>
+          <h1>For the one who makes my heart bloom 🌸</h1>
+          <p class="lead">I wrote something small. Press the button when you're ready.</p>
+        </div>
+      </header>
+
+      <div class="confession" id="confession">
+        <div class="typewriter" id="typewriter">Press "Reveal" to read...</div>
+      </div>
+
+      <div class="controls">
+        <button id="revealBtn">Reveal 💌</button>
+        <button id="rewindBtn">Rewind ⟲</button>
+      </div>
+
+      <div class="floating" aria-hidden="true">
+        <span class="f1"> <!-- small svg flower -->
+          <svg class="flower-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <g>
+              <path d="M32 12c4 0 6 4 6 8s-6 8-6 8-6-4-6-8 2-8 6-8z" fill="#ffd3e0"/>
+              <path d="M32 52c-4 0-6-4-6-8s6-8 6-8 6 4 6 8-2 8-6 8z" fill="#ffb0c7"/>
+            </g>
+          </svg>
+        </span>
+        <span class="f2"><svg class="flower-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g><path d="M8 32c0-7 6-8 8-8s8 3 8 8-3 8-8 8-8-1-8-8z" fill="#ff9fb9"/></g></svg></span>
+        <span class="f3"><svg class="heart" viewBox="0 0 24 24"><path d="M12 21s-9-5.6-9-11c0-2.8 2.2-5 5-5 2 0 3 1 4 2 1-1 2-2 4-2 2.8 0 5 2.2 5 5 0 5.4-9 11-9 11z" fill="#ff6b9a"/></svg></span>
+        <span class="f4"><svg class="heart" viewBox="0 0 24 24"><path d="M12 21s-9-5.6-9-11c0-2.8 2.2-5 5-5 2 0 3 1 4 2 1-1 2-2 4-2 2.8 0 5 2.2 5 5 0 5.4-9 11-9 11z" fill="#ff9fb9"/></svg></span>
+      </div>
+
+      <svg class="flower" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+        <defs>
+          <radialGradient id="r1"><stop offset="0" stop-color="#fff" stop-opacity="0.6"/><stop offset="1" stop-color="#ffb0c7" stop-opacity="0.08"/></radialGradient>
+        </defs>
+        <circle cx="120" cy="120" r="110" fill="url(#r1)"/>
+      </svg>
+
+      <div class="overlay-reveal" id="overlay" style="display:none">
+        <div class="note">
+          <div id="revealText" style="font-size:18px;color:var(--card);line-height:1.5"></div>
+          <div class="from" id="fromLine"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const message = [
+      "I used to think words were simple things — letters in a line. But every time I see you, they collect like petals in my chest.",
+      "You laugh and something in me wants to keep that sound forever. Your kindness is a gentle sun that makes the small parts of my day glow.",
+      "I don't promise grand gestures or perfect words. I promise a steady presence, a hand when nights feel heavy, and a heart that grows more certain of you each day.",
+      "So here, with a silly bravery and a thousand trembling petals: I love you. Will you let me love you back?"
+    ].join('\n\n');
+
+    const typeEl = document.getElementById('typewriter');
+    const revealBtn = document.getElementById('revealBtn');
+    const rewindBtn = document.getElementById('rewindBtn');
+    const overlay = document.getElementById('overlay');
+    const revealText = document.getElementById('revealText');
+    const fromLine = document.getElementById('fromLine');
+
+    let typing = false;
+    function typeText(text, el, speed=28){
+      el.textContent = '';
+      typing = true;
+      let i = 0;
+      function step(){
+        if(i < text.length){
+          el.textContent += text[i++];
+          const pause = (text[i-1] === '.' || text[i-1] === '\n') ? speed + 40 : speed + (Math.random()*18);
+          setTimeout(step, pause);
+        } else {
+          typing = false;
+          el.innerHTML += '<span class="cursor"></span>';
+        }
+      }
+      step();
+    }
+
+    revealBtn.addEventListener('click', ()=>{
+      if(typing) return; // avoid double-typing
+      // small reveal animation
+      overlay.style.display = 'flex';
+      revealText.textContent = '';
+      fromLine.textContent = '';
+      // type into the overlay (full message)
+      typeFullMessage(message);
+    });
+
+    rewindBtn.addEventListener('click', ()=>{
+      overlay.style.display = 'none';
+      typeEl.textContent = 'Press "Reveal" to read...';
+    });
+
+    function typeFullMessage(msg){
+      revealText.textContent = '';
+      let i = 0;
+      function step(){
+        if(i < msg.length){
+          revealText.textContent += msg[i++];
+          const ch = msg[i-1];
+          const pause = (ch === '.' || ch === '\n') ? 36 : 18 + Math.random()*30;
+          setTimeout(step, pause);
+        } else {
+          // finished
+          fromLine.textContent = '- with all my heart';
+        }
+      }
+      step();
+    }
+
+    // initial tiny bloom
+    setTimeout(()=>{typeEl.textContent = 'A small note...';}, 600);
+
+    // accessibility: allow Enter on reveal
+    revealBtn.addEventListener('keyup', (e)=>{ if(e.key === 'Enter') revealBtn.click(); });
+
+    // small confetti-ish petal burst when overlay shown
+    const card = document.querySelector('.card');
+    const petalBurst = ()=>{
+      for(let i=0;i<14;i++){
+        const s = document.createElement('span');
+        s.style.position='absolute';
+        s.style.left = (30 + Math.random()*40) + '%';
+        s.style.top = (40 + Math.random()*20) + '%';
+        s.style.width = '12px';
+        s.style.height = '12px';
+        s.style.opacity = 0.9;
+        s.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2 C14 4 18 4 20 6 C22 8 22 12 20 14 C18 16 14 16 12 18 C10 16 6 16 4 14 C2 12 2 8 4 6 C6 4 10 4 12 2 Z" fill="#ff9fb9"/></svg>';
+        card.appendChild(s);
+        const duration = 2200 + Math.random()*1400;
+        s.animate([{transform: 'translateY(0) rotate(0) scale(0.6)', opacity:1},{transform:`translateY(-${120 + Math.random()*200}px) rotate(${Math.random()*620}deg) scale(1)`, opacity:0}], {duration, easing:'cubic-bezier(.22,.9,.35,1)',iterations:1});
+        setTimeout(()=>s.remove(), duration+80);
+      }
+    };
+
+    // show burst when overlay becomes visible
+    const obs = new MutationObserver(m=>{
+      m.forEach(x=>{
+        if(x.attributeName === 'style'){
+          if(overlay.style.display !== 'none') petalBurst();
+        }
+      })
+    });
+    obs.observe(overlay, {attributes:true});
+
+  </script>
+</body>
+</html>
